@@ -86,7 +86,7 @@ func (d *Digester) GetDigest(_ context.Context) (*Digest, error) {
 	readFiles = append(readFiles, d.cnf.ReadFiles...)
 	readFiles = append(readFiles, customReadFiles(reports)...)
 
-	fileList, err := ReadMultiple(d.fsys, 2048, readFiles...)
+	fileList, err := ReadMultiple(d.fsys, 4096, readFiles...)
 	if err != nil {
 		return nil, err
 	}
